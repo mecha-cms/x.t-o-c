@@ -25,7 +25,7 @@
         display: block;
         left: 0;
         position: absolute;
-        top: 0.8em;
+        top: calc(1lh / 2);
         width: 1em; // indent - 0.2em
       }
       &::before {
@@ -40,8 +40,8 @@
         width: 0;
       }
       &:last-child {
-        &::after {
-          background: #fff; // same with page background color
+        &::before {
+          clip-path: inset(0 0 calc(100% - (1lh / 2)) 0);
         }
       }
     }
@@ -52,13 +52,15 @@
   [role='heading'] {
     color: inherit;
     cursor: pointer;
-    display: inline;
+    display: inline-block;
     font: inherit;
     font-weight: bold;
     margin: 0;
     padding: 0;
     user-select: none;
-    &::-webkit-details-marker {
+    &::-webkit-details-marker,
+    &::after,
+    &::before {
       display: none;
     }
   }

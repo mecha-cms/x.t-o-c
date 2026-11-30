@@ -30,7 +30,7 @@ namespace x\t_o_c\page__content {
             return $content;
         }
         $id = $this->id;
-        return (new \HTML(\Hook::fire('y.t-o-c', [['details', [
+        return (new \HTML(\Hook::hit('y.t-o-c', [['details', [
             'title' => ['summary', \i('Table of Contents'), [
                 'id' => 't-o-c:' . $id,
                 'role' => 'heading'
